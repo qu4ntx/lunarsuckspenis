@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Korean 4 Practice Quiz | Hi! Korean 2B</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="title-korean">한국어 4 연습</span>
+                    <span class="title-english">Korean 4 Practice Quiz</span>
+                </h1>
+                <p class="subtitle">Hi! Korean 2B | TOPIK Level 1-2</p>
+            </div>
+        </header>
+
+        <!-- Chapter Selection Screen -->
+        <div id="chapterSelection" class="screen active">
+            <div class="selection-container">
+                <h2 class="section-title">Choose Chapter Group</h2>
+                <div class="chapter-cards">
+                    <div class="chapter-card" data-chapters="7-8">
+                        <div class="chapter-number">7-8</div>
+                        <h3 class="chapter-title">Transportation & Weather</h3>
+                        <p class="chapter-description">Public transport, directions, seasons & festivals</p>
+                        <div class="chapter-topics">
+                            <span class="topic-tag">교통</span>
+                            <span class="topic-tag">날씨</span>
+                            <span class="topic-tag">계절</span>
+                        </div>
+                        <button class="btn-primary">Start Practice</button>
+                    </div>
+
+                    <div class="chapter-card" data-chapters="9-10">
+                        <div class="chapter-number">9-10</div>
+                        <h3 class="chapter-title">Health & Housing</h3>
+                        <p class="chapter-description">Medical care, health habits, finding apartments</p>
+                        <div class="chapter-topics">
+                            <span class="topic-tag">건강</span>
+                            <span class="topic-tag">병원</span>
+                            <span class="topic-tag">집</span>
+                        </div>
+                        <button class="btn-primary">Start Practice</button>
+                    </div>
+
+                    <div class="chapter-card" data-chapters="11-12">
+                        <div class="chapter-number">11-12</div>
+                        <h3 class="chapter-title">Emotions & Plans</h3>
+                        <p class="chapter-description">Feelings, accidents, travel & future plans</p>
+                        <div class="chapter-topics">
+                            <span class="topic-tag">감정</span>
+                            <span class="topic-tag">여행</span>
+                            <span class="topic-tag">계획</span>
+                        </div>
+                        <button class="btn-primary">Start Practice</button>
+                    </div>
+
+                    <div class="chapter-card" data-chapters="reading">
+                        <div class="chapter-number korean-text">독해</div>
+                        <h3 class="chapter-title">Reading (읽기)</h3>
+                        <p class="chapter-description">Reading comprehension for chapters 7-12</p>
+                        <div class="chapter-topics">
+                            <span class="topic-tag">독해</span>
+                            <span class="topic-tag">지문</span>
+                            <span class="topic-tag">이해</span>
+                        </div>
+                        <button class="btn-primary">Start Practice</button>
+                    </div>
+
+                    <div class="chapter-card" data-chapters="listening">
+                        <div class="chapter-number korean-text">듣기</div>
+                        <h3 class="chapter-title">Listening (듣기)</h3>
+                        <p class="chapter-description">Listening comprehension for chapters 7-12</p>
+                        <div class="chapter-topics">
+                            <span class="topic-tag">듣기</span>
+                            <span class="topic-tag">대화</span>
+                            <span class="topic-tag">이해</span>
+                        </div>
+                        <button class="btn-primary">Start Practice</button>
+                    </div>
+
+                    <div class="chapter-card" data-chapters="writing">
+                        <div class="chapter-number korean-text">쓰기</div>
+                        <h3 class="chapter-title">Writing (쓰기)</h3>
+                        <p class="chapter-description">Writing exercises for chapters 7-12</p>
+                        <div class="chapter-topics">
+                            <span class="topic-tag">쓰기</span>
+                            <span class="topic-tag">작문</span>
+                            <span class="topic-tag">문법</span>
+                        </div>
+                        <button class="btn-primary">Start Practice</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Selection Screen -->
+        <div id="testSelection" class="screen">
+            <div class="selection-container">
+                <button class="btn-back" id="backToChapters">← Back to Chapters</button>
+                <h2 class="section-title">Select Practice Test</h2>
+                <div id="testList" class="test-list"></div>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="screen">
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span id="currentQuestion">1</span> / <span id="totalQuestions">30</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="question-card">
+                <div class="question-type-badge" id="questionTypeBadge"></div>
+                <div class="question-content" id="questionContent"></div>
+                <div class="options-container" id="optionsContainer"></div>
+
+                <!-- Answer Feedback -->
+                <div class="feedback" id="feedback"></div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="quiz-navigation">
+                <button class="btn-secondary" id="prevBtn" disabled>Previous</button>
+                <button class="btn-primary" id="nextBtn">Check Answer</button>
+            </div>
+
+            <!-- Exit Quiz -->
+            <button class="btn-exit" id="exitQuiz">Exit Quiz</button>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="screen">
+            <div class="results-container">
+                <h2 class="results-title">Quiz Complete! 🎉</h2>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span class="score-percentage" id="scorePercentage">0%</span>
+                        <span class="score-label">Score</span>
+                    </div>
+                </div>
+                <div class="score-details">
+                    <div class="score-stat">
+                        <span class="stat-value" id="correctCount">0</span>
+                        <span class="stat-label">Correct</span>
+                    </div>
+                    <div class="score-stat">
+                        <span class="stat-value" id="incorrectCount">0</span>
+                        <span class="stat-label">Incorrect</span>
+                    </div>
+                    <div class="score-stat">
+                        <span class="stat-value" id="totalCount">0</span>
+                        <span class="stat-label">Total</span>
+                    </div>
+                </div>
+
+                <!-- Performance by Type -->
+                <div class="performance-breakdown" id="performanceBreakdown"></div>
+
+                <div class="results-actions">
+                    <button class="btn-primary" id="retryQuiz">Retry Quiz</button>
+                    <button class="btn-secondary" id="backToTests">Choose Another Test</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
